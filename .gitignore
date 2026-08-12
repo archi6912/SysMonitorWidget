@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+
+# Build logs and temp
+*.binlog
+*.log
+crash.log
+*_wpftmp.csproj
+
+# NuGet
+*.nupkg
+packages/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

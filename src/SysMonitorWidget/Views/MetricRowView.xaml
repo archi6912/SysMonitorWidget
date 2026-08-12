@@ -1,0 +1,125 @@
+<UserControl x:Class="SysMonitorWidget.Views.MetricRowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SysMonitorWidget.Controls">
+    <Border CornerRadius="5" Padding="12,12" Margin="0,0,0,8">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource RowBackgroundBrush}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource WarningBackgroundBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="96">
+                    <ColumnDefinition.Style>
+                        <Style TargetType="ColumnDefinition">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCompactMode}" Value="True">
+                                    <Setter Property="Width" Value="48" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ColumnDefinition.Style>
+                </ColumnDefinition>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" VerticalAlignment="Center"
+                    Background="{DynamicResource SparklineBackgroundBrush}"
+                    BorderBrush="{DynamicResource SparklineBorderBrush}" BorderThickness="1.5" CornerRadius="4">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Width" Value="92" />
+                        <Setter Property="Height" Value="78" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompactMode}" Value="True">
+                                <Setter Property="Width" Value="44" />
+                                <Setter Property="Height" Value="32" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <controls:SparklineControl Margin="5"
+                                            Values="{Binding SparklineValues}"
+                                            LineColor="{Binding SparklineColor}"
+                                            ValuesSecondary="{Binding SparklineValuesSecondary}"
+                                            LineColorSecondary="{Binding SparklineColorSecondary}"
+                                            UseFixedScale="{Binding SparklineUsesFixedScale}"
+                                            AutoScaleFromZero="{Binding SparklineAutoScaleFromZero}"
+                                            FixedMin="0" FixedMax="100"
+                                            Threshold="{Binding SparklineThreshold}"
+                                            ThresholdColor="{DynamicResource WarningForegroundBrush}" />
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="17">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource TitleForegroundBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <!-- Единая строка значения — для строк без второй серии (ЦП/память/GPU/диск). -->
+                <TextBlock Visibility="{Binding HasDualValueText, Converter={StaticResource InverseBoolToVis}}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding ValueLine}" />
+                            <Setter Property="FontSize" Value="15" />
+                            <Setter Property="Margin" Value="0,4,0,0" />
+                            <Setter Property="Foreground" Value="{DynamicResource ValueForegroundBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsCompactMode}" Value="True">
+                                    <Setter Property="Text" Value="{Binding CompactValueLine}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Margin" Value="0,1,0,0" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <!-- Два значения, каждое в цвете своей линии графика (сеть: ↓ загрузка / ↑ отдача) —
+                     чтобы было сразу видно, какой цвет на графике за что отвечает. -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding HasDualValueText, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding PrimaryValueText}" Foreground="{Binding SparklineColor}" Margin="0,4,10,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="15" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCompactMode}" Value="True">
+                                        <Setter Property="FontSize" Value="12" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding SecondaryValueText}" Foreground="{Binding SparklineColorSecondary}" Margin="0,4,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="15" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCompactMode}" Value="True">
+                                        <Setter Property="FontSize" Value="12" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
