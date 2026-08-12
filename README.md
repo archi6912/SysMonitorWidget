@@ -64,7 +64,7 @@ Resource usage is around 0.2% CPU when idle.
 Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), Windows 10/11 x64.
 
 ```bash
-git clone https://github.com/<your-account>/SysMonitorWidget.git
+git clone https://github.com/archi6912/SysMonitorWidget.git
 cd SysMonitorWidget/src/SysMonitorWidget
 dotnet build -c Debug
 ```
